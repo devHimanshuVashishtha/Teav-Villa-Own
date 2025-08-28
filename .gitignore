@@ -54,3 +54,4 @@ pids
 
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+teavilla-4ab26-firebase-adminsdk-fbsvc-2447cf6bc4.json
