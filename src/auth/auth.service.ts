@@ -14,6 +14,11 @@ export class AuthService {
         private readonly mailerService: MailerService
     ) { }
 
+    generateToken(user: any) {
+        const payload = { email: user.email, sub: user.email };
+        return this.jwtService.sign(payload);
+    }
+
     async register(registerDto: RegisterDto) {
         const hashedPassword = await bcrypt.hash(registerDto.password, 10)
         return this.userService.create({
