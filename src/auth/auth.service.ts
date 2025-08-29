@@ -20,11 +20,23 @@ export class AuthService {
     }
 
     async register(registerDto: RegisterDto) {
-        const hashedPassword = await bcrypt.hash(registerDto.password, 10)
+        const { password, confirmPassword, ...rest } = registerDto;
+
+
+        if (password !== confirmPassword) {
+            throw new BadRequestException('Password and confirm password do not match');
+        }
+
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+
         return this.userService.create({
-            ...registerDto, password: hashedPassword
-        })
+            ...rest,
+            password: hashedPassword
+        });
     }
+
 
     async login(loginDto: LoginDto) {
         const user = await this.userService.findByEmail(loginDto.email)

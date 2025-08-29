@@ -7,20 +7,25 @@ export type UserDocument = User & Document;
 export class User {
     [x: string]: any;
     @Prop({ required: true })
-    name: string
+    firstName: string;
 
     @Prop({ required: true })
-    email: string
+    lastName: string;
 
     @Prop({ required: true })
-    password: string
+    email: string;
+
+    @Prop({ required: true })
+    phoneNumber: string;
+
+    @Prop({ required: true })
+    password: string;
 
     @Prop()
     passwordResetOtp?: string;
 
     @Prop()
     passwordResetOtpExpires?: Date;
-
 
 }
 

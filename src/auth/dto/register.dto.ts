@@ -1,16 +1,33 @@
-import { IsEmail, IsOptional, IsString, IsStrongPassword } from "class-validator";
-
+import { IsEmail, IsNotEmpty, IsString, Matches } from 'class-validator';
 
 export class RegisterDto {
     @IsString()
-    name: string
+    @IsNotEmpty()
+    firstName: string;
 
     @IsString()
+    @IsNotEmpty()
+    lastName: string;
+
     @IsEmail()
-    email: string
+    @IsNotEmpty()
+    email: string;
 
     @IsString()
-    @IsStrongPassword()
-    password: string
-    
+    @IsNotEmpty()
+    phoneNumber: string;
+
+    @IsString()
+    @IsNotEmpty()
+    @Matches(/^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/, {
+        message: 'password is not strong enough',
+    })
+    password: string;
+
+    @IsString()
+    @IsNotEmpty()
+    @Matches(/^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/, {
+        message: 'confirmPassword is not strong enough',
+    })
+    confirmPassword: string;
 }
