@@ -24,4 +24,12 @@ export class UsersService {
     async findAll(): Promise<User[]> {
         return this.userModel.find().exec();
     }
+
+    // async updatePassword(userId: string, hashedPassword: string): Promise<User> {
+    //     const user = await this.userModel.findById(userId).exec();
+    //     if (!user) throw new NotFoundException("user not FOund")
+    //     user.password = hashedPassword
+    //     await user.save()
+    //     return user;
+    // }
 }

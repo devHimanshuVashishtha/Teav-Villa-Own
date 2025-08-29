@@ -4,7 +4,6 @@ import { Model } from 'mongoose';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { Product } from './schema/product.schema';
-import { throwError } from 'rxjs';
 
 
 @Injectable()
@@ -40,7 +39,7 @@ export class ProductsService {
 
 
     async findAll(): Promise<Product[]> {
-        const products = await this.productModel.find().exec();
+        const products = await this.productModel.find().populate('collection').exec();
         return products
     }
 
@@ -63,7 +62,7 @@ export class ProductsService {
 
 
 
-    async removeProduct(id:string): Promise<Product> {
+    async removeProduct(id: string): Promise<Product> {
         const deleteProduct = await this.productModel.findByIdAndDelete(id).exec();
         if (!deleteProduct) throw new NotFoundException('Product is not Found')
         return deleteProduct
@@ -97,7 +96,7 @@ export class ProductsService {
         const product = await this.productModel.findById(id).exec()
         if (!product) throw new NotFoundException("No product Found")
         const suggestions = await this.productModel.find({
-            collections: product.collections,
+            collections: product.collection,
             _id: { $ne: id }
         }).limit(6).exec()
         return { product, suggestions }

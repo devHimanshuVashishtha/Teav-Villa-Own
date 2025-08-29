@@ -15,6 +15,12 @@ export class User {
     @Prop({ required: true })
     password: string
 
+    @Prop()
+    passwordResetOtp?: string;
+
+    @Prop()
+    passwordResetOtpExpires?: Date;
+
 
 }
 
