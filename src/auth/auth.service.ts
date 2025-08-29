@@ -33,10 +33,10 @@ export class AuthService {
         const isValidPassword = await bcrypt.compare(loginDto.password, user.password)
         if (!isValidPassword) throw new UnauthorizedException("Wrong Password Provided")
 
-        const payload = { id: user._id, email: user.email }
-        const token = this.jwtService.sign(payload)
+        const payload = { sub: user._id.toString(), email: user.email };
+        const token = this.jwtService.sign(payload);
+        return { accessToken: token, user: { id: user._id, name: user.name, email: user.email } };
 
-        return { accessToken: token, user: { id: user._id, name: user.name, email: user.email } }
     }
 
     async forgotPassword(email: string) {

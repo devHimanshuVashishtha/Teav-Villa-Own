@@ -7,6 +7,7 @@ import { CollectionsModule } from './collections/collections.module';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { MailerModule } from '@nestjs-modules/mailer';
+import { OrderModule } from './order/order.module';
 
 @Module({
   imports: [
@@ -30,8 +31,10 @@ import { MailerModule } from '@nestjs-modules/mailer';
       defaults: {
         form: '"noreply"<support@gmail.com>'
       }
-    })
+    }),
+    OrderModule
   ],
+
 
 
 })
