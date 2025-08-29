@@ -6,6 +6,7 @@ import { FileInterceptor } from '@nestjs/platform-express';
 import cloudinary from './config/cloudinary.config';
 import * as multer from 'multer';
 import { v4 as uuidv4 } from 'uuid';
+import { ProductFilterDto } from './dto/filter-product.dto';
 
 
 
@@ -38,34 +39,29 @@ export class ProductsController {
     }
 
     @Get()
-    async findProductsWithQuery(
-        @Query('origin') origin?: string,
-        @Query('organic') organic?: string,
-        @Query('flavour') flavour?: string,
-        @Query('limit') limit?: string,
-        @Query('quality') quality?: string,
-        @Query('caffeine') caffeine?: string,
-        @Query('allergens') allergens?: string,
-        @Query('collections') collections?: string
-
-    ) {
+    async findProductsWithQuery(@Query() filterDto: ProductFilterDto, @Query() query: any) {
         const filters: any = {};
 
-        if (origin) filters.origin = origin;
-        if (flavour) filters.flavour = flavour;
-        if (organic !== undefined) filters.organic = organic === 'true';
-        if (quality) filters.quality = quality;
-        if (caffeine) filters.caffeine = caffeine;
-        if (allergens) filters.allergens = allergens;
-        if (collections) filters.collections = collections
+        if (filterDto.origin) filters.origin = filterDto.origin;
+        if (filterDto.flavour) filters.flavour = filterDto.flavour;
+        if (filterDto.organic !== undefined) filters.organic = filterDto.organic;
+        if (query.organic !== undefined) {
+            filters.organic = query.organic === 'true';
+        }
+        if (filterDto.quality) filters.quality = filterDto.quality;
+        if (filterDto.caffeine) filters.caffeine = filterDto.caffeine;
+        if (filterDto.allergens) filters.allergens = filterDto.allergens;
+        if (filterDto.collections) filters.collections = filterDto.collections;
+
         const result = await this.productService.findProductsWithQuery({
             ...filters,
-            limit: limit ? Number(limit) : undefined,
+            limit: filterDto.limit ? Number(filterDto.limit) : undefined,
         });
+
         if (!result || result.length === 0) {
             throw new NotFoundException("No product found with this query")
         }
-        return result
+        return result;
     }
 
     @Put(':id')

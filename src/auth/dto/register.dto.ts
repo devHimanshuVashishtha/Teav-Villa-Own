@@ -26,8 +26,5 @@ export class RegisterDto {
 
     @IsString()
     @IsNotEmpty()
-    @Matches(/^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/, {
-        message: 'confirmPassword is not strong enough',
-    })
     confirmPassword: string;
 }
