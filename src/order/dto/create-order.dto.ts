@@ -1,10 +1,10 @@
-import { IsArray, IsNotEmpty, IsString, ValidateNested, IsNumber } from "class-validator";
+import { IsArray, IsNotEmpty, IsString, ValidateNested, IsNumber, IsOptional } from "class-validator";
 import { Type } from "class-transformer";
 
 class OrderItemDto {
   @IsString()
   @IsNotEmpty()
-  product: string;  
+  product: string;
 
   @IsNumber()
   @IsNotEmpty()
@@ -12,6 +12,7 @@ class OrderItemDto {
 }
 
 export class CreateOrderDto {
+  @IsOptional()
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => OrderItemDto)

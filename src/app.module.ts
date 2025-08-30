@@ -8,6 +8,9 @@ import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { MailerModule } from '@nestjs-modules/mailer';
 import { OrderModule } from './order/order.module';
+import { CartController } from './cart/cart.controller';
+import { CartService } from './cart/cart.service';
+import { CartModule } from './cart/cart.module';
 
 @Module({
   imports: [
@@ -32,8 +35,11 @@ import { OrderModule } from './order/order.module';
         form: '"noreply"<support@gmail.com>'
       }
     }),
-    OrderModule
+    OrderModule,
+    CartModule
   ],
+  // controllers: [CartController],
+  // providers: [CartService],
 
 
 

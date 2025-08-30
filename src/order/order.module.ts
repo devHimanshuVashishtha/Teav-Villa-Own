@@ -3,17 +3,16 @@ import { OrderService } from './order.service';
 import { OrderController } from './order.controller';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Order, OrderSchema } from './schema/order.schema';
-import { Product, ProductSchema } from 'src/products/schema/product.schema';
+import { CartModule } from 'src/cart/cart.module';
 import { AuthModule } from 'src/auth/auth.module';
 
 @Module({
-  imports: [AuthModule,
-    MongooseModule.forFeature([
-      { name: Order.name, schema: OrderSchema },
-      { name: Product.name, schema: ProductSchema },
-    ]),
+  imports: [
+    AuthModule,
+    CartModule, 
+    MongooseModule.forFeature([{ name: Order.name, schema: OrderSchema }]),
   ],
   providers: [OrderService],
-  controllers: [OrderController]
+  controllers: [OrderController],
 })
-export class OrderModule { }
+export class OrderModule {}
